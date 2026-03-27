@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLeap AI - AI Transformation for Small Business</title>
+    <meta name="description" content="SmartLeap AI helps small businesses harness the power of artificial intelligence. From strategy to implementation, we make AI accessible, affordable, and impactful.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+    <style>
+        /* ===== Reset & Base ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: rgba(17, 24, 39, 0.6);
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --accent-cyan: #22d3ee;
+            --accent-green: #10b981;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: rgba(99, 102, 241, 0.15);
+            --glow: rgba(99, 102, 241, 0.3);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { color: var(--accent-light); text-decoration: none; transition: color 0.3s; }
+        a:hover { color: var(--accent-cyan); }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* ===== Animated Background Blobs ===== */
+        .blob-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            animation: blobFloat 8s ease-in-out infinite;
+        }
+        .blob-1 {
+            width: 600px; height: 600px;
+            background: var(--accent);
+            top: -200px; left: -100px;
+            animation-delay: 0s;
+        }
+        .blob-2 {
+            width: 500px; height: 500px;
+            background: var(--accent-cyan);
+            top: 50%; right: -150px;
+            animation-delay: -3s;
+        }
+        .blob-3 {
+            width: 400px; height: 400px;
+            background: var(--accent-green);
+            bottom: -100px; left: 30%;
+            animation-delay: -5s;
+        }
+        @keyframes blobFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.05); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        /* ===== Navigation ===== */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(10, 14, 26, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 0;
+            transition: all 0.3s;
+        }
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-light), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+        .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+        .nav-links a {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--text-primary); }
+        .nav-cta {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: #fff !important;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px var(--glow);
+            color: #fff !important;
+        }
+        .mobile-toggle {
+            display: none;
+            background: none; border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            color: var(--accent-light);
+            margin-bottom: 24px;
+        }
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--accent-light), var(--accent-cyan), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 16px;
+        }
+        .hero .guarantee {
+            font-size: 0.95rem;
+            color: var(--accent-green);
+            font-weight: 600;
+            margin-bottom: 36px;
+        }
+        .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--glow);
+            color: #fff;
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-secondary:hover {
+            border-color: var(--accent-light);
+            background: rgba(99, 102, 241, 0.05);
+            color: var(--text-primary);
+        }
+
+        /* ===== Section Base ===== */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 100px 0;
+        }
+        .section-label {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-light);
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 60px;
+        }
+        .text-center { text-align: center; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+
+        /* ===== Why AI Now Section ===== */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .why-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 36px 28px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .why-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-light);
+        }
+        .why-icon {
+            width: 52px; height: 52px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(34, 211, 238, 0.1));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        .why-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .why-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .why-stat {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-light), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-top: 16px;
+        }
+
+        /* ===== Services Section ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        .service-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 36px 32px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-cyan));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .service-card:hover { transform: translateY(-4px); border-color: var(--accent-light); }
+        .service-card:hover::before { opacity: 1; }
+        .service-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+        .service-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+        }
+        .service-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .service-features li {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .service-features li::before {
+            content: '✓';
+            color: var(--accent-green);
+            font-weight: 700;
+        }
+
+        /* ===== Why Us Section ===== */
+        .whyus-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .whyus-card {
+            text-align: center;
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px 20px;
+            transition: all 0.3s;
+        }
+        .whyus-card:hover { transform: translateY(-4px); border-color: var(--accent-light); }
+        .whyus-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-light), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+        .whyus-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .whyus-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* ===== Process Section ===== */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            position: relative;
+        }
+        .process-grid::before {
+            content: '';
+            position: absolute;
+            top: 48px;
+            left: 12.5%;
+            right: 12.5%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-cyan), var(--accent-green), var(--accent));
+            opacity: 0.3;
+        }
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+        .step-number {
+            width: 56px; height: 56px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #fff;
+            margin: 0 auto 20px;
+            position: relative;
+            z-index: 1;
+        }
+        .process-step h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .process-step p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* ===== Testimonials ===== */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .testimonial-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s;
+        }
+        .testimonial-card:hover { transform: translateY(-4px); border-color: var(--accent-light); }
+        .testimonial-stars {
+            color: #f59e0b;
+            font-size: 1rem;
+            margin-bottom: 16px;
+        }
+        .testimonial-card blockquote {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .testimonial-avatar {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #fff;
+        }
+        .testimonial-name { font-weight: 600; font-size: 0.9rem; }
+        .testimonial-role { font-size: 0.8rem; color: var(--text-muted); }
+
+        /* ===== CTA Section ===== */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(34, 211, 238, 0.05));
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .cta-box {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .cta-box h2 {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .cta-box p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 32px;
+        }
+
+        /* ===== Contact Form ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+        .contact-form { display: flex; flex-direction: column; gap: 20px; }
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(17, 24, 39, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-light);
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-group select option { background: var(--bg-secondary); }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .info-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+        }
+        .info-card h3 { margin-bottom: 8px; font-size: 1rem; font-weight: 700; }
+        .info-card p { color: var(--text-secondary); font-size: 0.9rem; }
+
+        /* ===== Footer ===== */
+        footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid var(--border);
+            padding: 48px 0 32px;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            gap: 32px;
+        }
+        .footer-brand { max-width: 300px; }
+        .footer-brand .logo { margin-bottom: 12px; display: inline-block; }
+        .footer-brand p { color: var(--text-muted); font-size: 0.85rem; }
+        .footer-links h4 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+        .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .footer-links a { color: var(--text-muted); font-size: 0.9rem; }
+        .footer-links a:hover { color: var(--text-primary); }
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .footer-bottom p { color: var(--text-muted); font-size: 0.85rem; }
+        .footer-bottom a { color: var(--text-muted); font-size: 0.85rem; }
+
+        /* ===== Scroll Animations ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== Mobile Responsive ===== */
+        @media (max-width: 1024px) {
+            .whyus-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-grid::before { display: none; }
+            .testimonials-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0; right: 0;
+                background: rgba(10, 14, 26, 0.95);
+                backdrop-filter: blur(20px);
+                padding: 24px;
+                border-bottom: 1px solid var(--border);
+            }
+            .mobile-toggle { display: block; }
+            .why-grid { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: 1fr; }
+            .whyus-grid { grid-template-columns: 1fr 1fr; }
+            .process-grid { grid-template-columns: 1fr 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            section { padding: 60px 0; }
+        }
+        @media (max-width: 480px) {
+            .whyus-grid { grid-template-columns: 1fr; }
+            .process-grid { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+        }
+
+        /* ===== Privacy Modal ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 36px;
+        }
+        .modal-content h2 { margin-bottom: 16px; }
+        .modal-content p { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 12px; }
+        .modal-close {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 16px;
+        }
+
+        /* ===== Form Success ===== */
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 32px;
+        }
+        .form-success.show { display: block; }
+        .form-success .check-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Animated Background -->
+<div class="blob-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+</div>
+
+<!-- Navigation -->
+<nav>
+    <div class="nav-inner">
+        <a href="#" class="logo">SmartLeap AI</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#why-us">Why Us</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#testimonials">Results</a></li>
+            <li><a href="#contact" class="nav-cta">Free AI Checkup</a></li>
+        </ul>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">&#9776;</button>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content reveal">
+            <span class="hero-badge">AI Transformation for Small Business</span>
+            <h1>
+                Make AI Your<br>
+                <span class="gradient-text">Competitive Advantage</span>
+            </h1>
+            <p>We help small businesses automate workflows, reduce costs, and unlock new revenue streams with practical, results-driven AI solutions.</p>
+            <p class="guarantee">Zero risk &mdash; you don't pay until we deliver measurable results.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    Get Your Free AI Checkup
+                </a>
+                <a href="#services" class="btn-secondary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                    View Solutions
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why AI Now -->
+<section id="why-ai">
+    <div class="container">
+        <div class="text-center reveal">
+            <span class="section-label">The Opportunity</span>
+            <h2 class="section-title">Why Small Businesses Need AI Now</h2>
+            <p class="section-subtitle mx-auto">Your competitors are already adopting AI. Here's what it means for your business.</p>
+        </div>
+        <div class="why-grid">
+            <div class="why-card reveal">
+                <div class="why-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <h3>Speed & Efficiency</h3>
+                <p>Automate repetitive tasks like data entry, scheduling, customer follow-ups, and reporting. Give your team time back to focus on what matters.</p>
+                <div class="why-stat">10+ hrs/week saved</div>
+            </div>
+            <div class="why-card reveal">
+                <div class="why-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <h3>Revenue Growth</h3>
+                <p>Leverage AI-powered marketing, lead scoring, and personalized customer engagement to convert more prospects and grow your revenue.</p>
+                <div class="why-stat">Up to 35% more leads</div>
+            </div>
+            <div class="why-card reveal">
+                <div class="why-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+                </div>
+                <h3>Cost Reduction</h3>
+                <p>Do more with your existing resources. AI helps you scale operations without scaling headcount, keeping overhead lean and margins healthy.</p>
+                <div class="why-stat">30% cost savings</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+    <div class="container">
+        <div class="text-center reveal">
+            <span class="section-label">What We Do</span>
+            <h2 class="section-title">Our Core Services</h2>
+            <p class="section-subtitle mx-auto">End-to-end AI solutions designed specifically for small businesses. No jargon, no complexity &mdash; just results.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <div class="service-icon">🔍</div>
+                <h3>AI Readiness Checkup</h3>
+                <p>Think of it as a quick health check for your business. We look at your day-to-day workflows and spot the easiest wins AI can deliver.</p>
+                <ul class="service-features">
+                    <li>Full workflow mapping</li>
+                    <li>ROI opportunity analysis</li>
+                    <li>Prioritized action plan</li>
+                    <li>No-obligation report</li>
+                </ul>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon">🧭</div>
+                <h3>Strategy & Consulting</h3>
+                <p>We help you choose the right AI tools and create a roadmap tailored to your business goals and budget.</p>
+                <ul class="service-features">
+                    <li>Tool selection guidance</li>
+                    <li>Vendor-agnostic advice</li>
+                    <li>Budget-conscious planning</li>
+                    <li>Change management support</li>
+                </ul>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon">⚡</div>
+                <h3>AI Implementation</h3>
+                <p>From AI chatbots to automated workflows and smart integrations, we build and deploy solutions that work from day one.</p>
+                <ul class="service-features">
+                    <li>Chatbot & virtual assistants</li>
+                    <li>Process automation</li>
+                    <li>CRM & tool integrations</li>
+                    <li>Data pipeline setup</li>
+                </ul>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon">🛠️</div>
+                <h3>Custom AI Solutions</h3>
+                <p>Need something unique? We design and build custom AI agents, models, and tools tailored to your exact business needs.</p>
+                <ul class="service-features">
+                    <li>Custom AI agents</li>
+                    <li>Industry-specific models</li>
+                    <li>API development</li>
+                    <li>Ongoing optimization</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Us -->
+<section id="why-us">
+    <div class="container">
+        <div class="text-center reveal">
+            <span class="section-label">Our Edge</span>
+            <h2 class="section-title">Why Choose SmartLeap AI</h2>
+            <p class="section-subtitle mx-auto">We're not a big consultancy charging big fees. We're a focused team that delivers real impact for real businesses.</p>
+        </div>
+        <div class="whyus-grid">
+            <div class="whyus-card reveal">
+                <div class="whyus-number">15+</div>
+                <h3>Years in Tech</h3>
+                <p>Deep experience across software engineering, cloud platforms, and enterprise systems.</p>
+            </div>
+            <div class="whyus-card reveal">
+                <div class="whyus-number">5+</div>
+                <h3>Years in AI</h3>
+                <p>Hands-on expertise with LLMs, automation, computer vision, and AI-powered workflows.</p>
+            </div>
+            <div class="whyus-card reveal">
+                <div class="whyus-number">100%</div>
+                <h3>Custom Solutions</h3>
+                <p>No cookie-cutter packages. Every solution is designed for your specific business and goals.</p>
+            </div>
+            <div class="whyus-card reveal">
+                <div class="whyus-number">$0</div>
+                <h3>Until Results</h3>
+                <p>Our risk-free model means you only pay when we've delivered measurable improvements.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Process -->
+<section id="process">
+    <div class="container">
+        <div class="text-center reveal">
+            <span class="section-label">Simple Process</span>
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle mx-auto">From discovery to deployment in four straightforward steps. We handle the complexity so you don't have to.</p>
+        </div>
+        <div class="process-grid">
+            <div class="process-step reveal">
+                <div class="step-number">1</div>
+                <h3>Discover</h3>
+                <p>A free 30-minute consultation to understand your business, challenges, and goals.</p>
+            </div>
+            <div class="process-step reveal">
+                <div class="step-number">2</div>
+                <h3>Assess & Plan</h3>
+                <p>We map your workflows, spot the biggest AI opportunities, and build a clear roadmap together.</p>
+            </div>
+            <div class="process-step reveal">
+                <div class="step-number">3</div>
+                <h3>Build & Deploy</h3>
+                <p>We implement, test, and launch your AI solutions with minimal disruption to your operations.</p>
+            </div>
+            <div class="process-step reveal">
+                <div class="step-number">4</div>
+                <h3>Train & Support</h3>
+                <p>We train your team and provide ongoing support to ensure you get lasting value from AI.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials">
+    <div class="container">
+        <div class="text-center reveal">
+            <span class="section-label">Success Stories</span>
+            <h2 class="section-title">What Our Clients Say</h2>
+            <p class="section-subtitle mx-auto">Real results from real small businesses that took the leap into AI.</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card reveal">
+                <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <blockquote>"SmartLeap automated our entire client onboarding process. What used to take 3 hours now takes 15 minutes. Our team can finally focus on growth instead of paperwork."</blockquote>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">JR</div>
+                    <div>
+                        <div class="testimonial-name">Jessica Reynolds</div>
+                        <div class="testimonial-role">Owner, Reynolds Financial Services</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal">
+                <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <blockquote>"We were skeptical about AI for a small retail shop. But the chatbot and inventory prediction tools they built saved us $4,000/month in the first quarter."</blockquote>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">MK</div>
+                    <div>
+                        <div class="testimonial-name">Marcus Kim</div>
+                        <div class="testimonial-role">Manager, Urban Home Goods</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal">
+                <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <blockquote>"The risk-free guarantee convinced us to try. Now we have AI handling lead qualification, email campaigns, and reporting. Best business decision this year."</blockquote>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">SL</div>
+                    <div>
+                        <div class="testimonial-name">Sarah Liu</div>
+                        <div class="testimonial-role">CEO, BrightPath Marketing</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-box reveal">
+            <h2>Ready to Future-Proof<br>Your Business?</h2>
+            <p>Join hundreds of small businesses already using AI to work smarter, grow faster, and stay ahead of the competition.</p>
+            <a href="#contact" class="btn-primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                Schedule Your Free Consultation
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+    <div class="container">
+        <div class="text-center reveal">
+            <span class="section-label">Get Started</span>
+            <h2 class="section-title">Let's Talk About Your Business</h2>
+            <p class="section-subtitle mx-auto">Fill out the form and we'll get back to you within 24 hours with a personalized AI opportunity assessment.</p>
+        </div>
+        <div class="contact-grid">
+            <div class="reveal">
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="John Smith" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="john@yourbusiness.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="business">Business Name</label>
+                        <input type="text" id="business" name="business" placeholder="Your Business LLC">
+                    </div>
+                    <div class="form-group">
+                        <label for="interest">What are you most interested in?</label>
+                        <select id="interest" name="interest">
+                            <option value="">Select one...</option>
+                            <option value="checkup">Free AI Readiness Checkup</option>
+                            <option value="automation">Workflow Automation</option>
+                            <option value="chatbot">AI Chatbot / Assistant</option>
+                            <option value="custom">Custom AI Solution</option>
+                            <option value="strategy">Strategy Consulting</option>
+                            <option value="other">Other / Not Sure</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Tell us about your business challenges</label>
+                        <textarea id="message" name="message" placeholder="What tasks take up the most time? What would you automate if you could?"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                        Send Message
+                    </button>
+                </form>
+                <div class="form-success" id="formSuccess">
+                    <div class="check-icon">&#10003;</div>
+                    <h3>Thank you!</h3>
+                    <p style="color: var(--text-secondary); margin-top: 8px;">We've received your message and will get back to you within 24 hours.</p>
+                </div>
+            </div>
+            <div class="contact-info reveal">
+                <div class="info-card">
+                    <h3>&#128222; Book a Call</h3>
+                    <p>Prefer to talk? Schedule a free 30-minute discovery call at a time that works for you.</p>
+                    <a href="#" class="btn-secondary" style="margin-top: 16px; display: inline-flex;">Book a Time Slot</a>
+                </div>
+                <div class="info-card">
+                    <h3>&#9993; Email Us</h3>
+                    <p>Have a quick question? Drop us a line at <a href="mailto:hello@smartleapai.com">hello@smartleapai.com</a></p>
+                </div>
+                <div class="info-card">
+                    <h3>&#128337; Response Time</h3>
+                    <p>We respond to all inquiries within 24 hours during business days. Urgent? Call us directly.</p>
+                </div>
+                <div class="info-card">
+                    <h3>&#127758; Serving</h3>
+                    <p>Small businesses nationwide. Remote-first consulting with on-site options available in major metro areas.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">SmartLeap AI</div>
+                <p>Helping small businesses harness the power of AI to automate, grow, and compete in the modern economy.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#why-us">Why Us</a></li>
+                    <li><a href="#process">Process</a></li>
+                    <li><a href="#testimonials">Success Stories</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#services">AI Readiness Checkup</a></li>
+                    <li><a href="#services">Strategy & Consulting</a></li>
+                    <li><a href="#services">AI Implementation</a></li>
+                    <li><a href="#services">Custom AI Solutions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SmartLeap AI. All rights reserved.</p>
+            <a href="#" id="privacyLink">Privacy Policy</a>
+        </div>
+    </div>
+</footer>
+
+<!-- Privacy Modal -->
+<div class="modal-overlay" id="privacyModal">
+    <div class="modal-content">
+        <h2>Privacy Policy</h2>
+        <p><strong>Effective Date:</strong> January 1, 2026</p>
+        <p>SmartLeap AI ("we", "us", or "our") operates the SmartLeap AI website. This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our website.</p>
+        <p><strong>Information Collection:</strong> We collect information you voluntarily provide through our contact form, including your name, email address, business name, and message content. This information is used solely to respond to your inquiry and provide our services.</p>
+        <p><strong>Data Usage:</strong> Your personal data is used exclusively for service communication, scheduling, and delivering the services you've requested. We do not sell, trade, or share your personal information with third parties.</p>
+        <p><strong>Third-Party Services:</strong> Our website may use analytics services (such as Google Analytics) to help us understand how visitors interact with our site. These services may collect anonymized usage data.</p>
+        <p><strong>Data Security:</strong> We implement appropriate security measures to protect your personal information. However, no method of transmission over the Internet is 100% secure.</p>
+        <p><strong>Contact Us:</strong> If you have questions about this privacy policy, please contact us at <a href="mailto:hello@smartleapai.com">hello@smartleapai.com</a>.</p>
+        <button class="modal-close" id="modalClose">Close</button>
+    </div>
+</div>
+
+<script>
+    // Mobile Menu Toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+    mobileToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+        mobileToggle.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+    });
+
+    // Close mobile menu on link click
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            mobileToggle.textContent = '☰';
+        });
+    });
+
+    // Scroll Reveal Animation
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealOnScroll = () => {
+        revealElements.forEach(el => {
+            const top = el.getBoundingClientRect().top;
+            if (top < window.innerHeight - 80) {
+                el.classList.add('active');
+            }
+        });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+    // Form Submission
+    const contactForm = document.getElementById('contactForm');
+    const formSuccess = document.getElementById('formSuccess');
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        contactForm.style.display = 'none';
+        formSuccess.classList.add('show');
+    });
+
+    // Privacy Modal
+    const privacyLink = document.getElementById('privacyLink');
+    const privacyModal = document.getElementById('privacyModal');
+    const modalClose = document.getElementById('modalClose');
+    privacyLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        privacyModal.classList.add('open');
+    });
+    modalClose.addEventListener('click', () => {
+        privacyModal.classList.remove('open');
+    });
+    privacyModal.addEventListener('click', (e) => {
+        if (e.target === privacyModal) privacyModal.classList.remove('open');
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
